@@ -16,16 +16,16 @@ export const metadata: Metadata = {
 export default function SignUpPage() {
   return (
     <main className={`${inter.className} min-h-svh bg-background`}>
-      <header className="flex h-20 items-center px-4 sm:px-6 lg:px-10">
+      <header className="flex h-20 items-center px-6 lg:px-10">
         <Link
           href="/"
           aria-label="Taskly home"
-          className="inline-flex items-center gap-2 text-primary-container focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-container"
+          className="inline-flex items-center gap-2 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-container"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 18 20"
-            className="h-5 w-[18px]"
+            className="h-5 w-[18px] text-primary-container"
             fill="none"
           >
             <path
@@ -41,24 +41,32 @@ export default function SignUpPage() {
               strokeLinejoin="round"
             />
           </svg>
-          <span className="text-base font-bold tracking-[0.12em]">TASKLY</span>
+          <span className="text-xl leading-7 font-bold tracking-[-0.5px] text-slate-dark md:text-base md:leading-6 md:tracking-[0.12em] md:text-primary-container">
+            TASKLY
+          </span>
         </Link>
       </header>
 
       <section
         aria-labelledby="sign-up-heading"
-        className="flex min-h-[calc(100svh-5rem)] items-center justify-center px-4 py-10 sm:px-6 lg:px-10"
+        className="px-6 pt-8 pb-[42px] md:flex md:min-h-[calc(100svh-5rem)] md:items-center md:justify-center md:py-10 lg:px-10"
       >
-        <div className="w-full max-w-xl rounded-lg bg-white p-6 shadow-[0_24px_48px_rgba(4,27,60,0.06)] sm:p-10 lg:p-12">
-          <div className="mb-10 text-center">
+        <div className="w-full md:max-w-xl md:rounded-lg md:bg-white md:p-10 md:shadow-[0_24px_48px_rgba(4,27,60,0.06)] lg:p-12">
+          <div className="mb-10 w-full text-left md:text-center">
             <h1
               id="sign-up-heading"
-              className="text-[30px] leading-9 font-semibold tracking-[-0.75px] text-slate-dark"
+              className="text-[28px] leading-10 font-semibold tracking-[-0.8px] text-slate-dark md:text-[30px] md:leading-9 md:tracking-[-0.75px]"
             >
               Create your workspace
             </h1>
-            <p className="mt-2 text-sm leading-5 text-slate-medium">
-              Join the editorial approach to task management.
+            <p className="mt-[7px] text-sm leading-[22.75px] text-[#434654] md:mt-2 md:leading-5 md:text-slate-medium">
+              <span className="md:hidden">
+                Join the curated environment for institutional trust and task
+                precision.
+              </span>
+              <span className="hidden md:inline">
+                Join the editorial approach to task management.
+              </span>
             </p>
           </div>
 

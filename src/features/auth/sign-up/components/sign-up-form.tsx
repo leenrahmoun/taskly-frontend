@@ -13,10 +13,14 @@ import {
 } from "../schemas/sign-up-schema";
 
 const labelClassName =
-  "mb-2 block text-[11px] leading-[16.5px] font-bold tracking-[0.55px] text-slate-medium uppercase";
+  "mb-2 block text-[11px] leading-[16.5px] font-bold tracking-[0.55px] text-[#434654] uppercase md:text-slate-medium";
 
-const inputClassName =
-  "h-12 w-full rounded-sm bg-surface-highest px-4 text-base text-[#737685] placeholder:text-[#737685] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2 focus-visible:ring-offset-white aria-invalid:ring-2 aria-invalid:ring-error";
+const inputBaseClassName =
+  "w-full bg-surface-highest px-4 text-base text-[#737685] placeholder:text-[#737685] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container focus-visible:ring-offset-2 focus-visible:ring-offset-background md:focus-visible:ring-offset-white aria-invalid:ring-2 aria-invalid:ring-error";
+
+const inputClassName = `${inputBaseClassName} h-14 rounded-lg py-[18px] leading-none md:h-12 md:rounded-sm md:py-0 md:leading-normal`;
+
+const passwordInputClassName = `${inputBaseClassName} h-12 rounded-lg py-3.5 pr-12 leading-none md:rounded-sm md:py-0 md:leading-normal`;
 
 const errorClassName = "mt-1.5 text-xs leading-4 text-error";
 
@@ -31,7 +35,7 @@ function PasswordVisibilityIcon({ visible }: { visible: boolean }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 18"
-      className="h-[15px] w-[22px]"
+      className="size-5 md:h-[15px] md:w-[22px]"
       fill="none"
     >
       <path
@@ -192,10 +196,11 @@ export function SignUpForm() {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="w-full">
-      <div className="space-y-6">
+      <div className="space-y-6 pb-4 md:pb-0">
         <div>
           <label htmlFor="name" className={labelClassName}>
-            Name
+            <span className="md:hidden">Full name</span>
+            <span className="hidden md:inline">Name</span>
           </label>
           <input
             id="name"
@@ -210,7 +215,7 @@ export function SignUpForm() {
           />
           <p
             id="name-helper"
-            className="mt-1.5 text-[11px] leading-[16.5px] text-slate-light"
+            className="sr-only md:not-sr-only md:mt-1.5 md:block md:text-[11px] md:leading-[16.5px] md:text-slate-light"
           >
             3-50 characters, letters only.
           </p>
@@ -243,7 +248,7 @@ export function SignUpForm() {
 
         <div>
           <label htmlFor="jobTitle" className={labelClassName}>
-            Job title <span>(optional)</span>
+            Job title <span className="hidden md:inline">(optional)</span>
           </label>
           <input
             id="jobTitle"
@@ -261,7 +266,7 @@ export function SignUpForm() {
           )}
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 sm:gap-4">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-4">
           <div>
             <label htmlFor="password" className={labelClassName}>
               Password
@@ -271,7 +276,7 @@ export function SignUpForm() {
                 id="password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="new-password"
-                className={`${inputClassName} pr-12`}
+                className={passwordInputClassName}
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={
                   errors.password
@@ -343,7 +348,7 @@ export function SignUpForm() {
           id="password-requirements"
           aria-label="Password requirements"
           aria-live="polite"
-          className="space-y-[7.5px] rounded-lg bg-[#e8edff] p-4 text-[11px] leading-[16.5px] text-[#434654]"
+          className="sr-only md:not-sr-only md:block md:space-y-[7.5px] md:rounded-lg md:bg-[#e8edff] md:p-4 md:text-[11px] md:leading-[16.5px] md:text-[#434654]"
         >
           {passwordRequirements.map((requirement) => (
             <li
@@ -385,7 +390,7 @@ export function SignUpForm() {
           type="submit"
           disabled={isSubmitting || Boolean(successMessage)}
           aria-busy={isSubmitting}
-          className="flex h-12 w-full items-center justify-center rounded-sm bg-linear-to-r from-primary to-primary-container px-4 text-base leading-6 font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container active:translate-y-px active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100"
+          className="flex h-14 w-full items-center justify-center rounded-lg bg-linear-to-r from-primary to-primary-container px-4 text-base leading-6 font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container active:translate-y-px active:brightness-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 md:h-12 md:rounded-sm"
         >
           {isSubmitting
             ? "Creating account..."
@@ -395,7 +400,7 @@ export function SignUpForm() {
         </button>
       </div>
 
-      <p className="mt-8 flex items-center justify-center gap-1 text-center text-sm leading-5 text-slate-medium">
+      <p className="mt-[31.5px] flex items-center justify-center gap-1 pb-8 text-center text-sm leading-5 text-[#434654] md:mt-8 md:pb-0 md:text-slate-medium">
         <span>Already have an account?</span>
         <Link
           href="/login"
